@@ -20,13 +20,8 @@ class NotificationItem extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(50),
-          ),
-          SizedBox(
-            width: ScreenUtil().setWidth(10),
-          ),
+          Icon(Icons.person, size: ScreenUtil().setSp(50)),
+          SizedBox(width: ScreenUtil().setWidth(10)),
 
           Expanded(
             child: Column(

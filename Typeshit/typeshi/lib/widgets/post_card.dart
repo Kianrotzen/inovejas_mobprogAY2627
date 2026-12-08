@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -11,8 +11,10 @@ class NewsFeedCard extends StatelessWidget {
   final bool hasImage;
   final String? avatarImage;
   final String? postImage;
+  final String? profileImageUrl;
+  final String? imageUrl;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -21,10 +23,43 @@ class NewsFeedCard extends StatelessWidget {
     this.avatarImage,
     this.postImage,
     required this.date,
+    this.profileImageUrl,
+    this.imageUrl,
   });
+
+  String? get _effectiveAvatar => profileImageUrl ?? avatarImage;
+  String? get _effectivePostImage => imageUrl ?? postImage;
+
+  bool get _hasEffectiveImage =>
+      hasImage || (_effectivePostImage?.trim().isNotEmpty ?? false);
+
+  Widget _buildPostImage(String source) {
+    if (source.startsWith('http://') || source.startsWith('https://')) {
+      return Image.network(
+        source,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (context, error, stackTrace) => const Placeholder(),
+      );
+    }
+    return Image.asset(
+      source,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (context, error, stackTrace) => const Placeholder(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final avatar = _effectiveAvatar;
+    final postImage = _effectivePostImage;
+    final isNetworkAvatar =
+        avatar != null &&
+        (avatar.startsWith('http://') || avatar.startsWith('https://'));
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
@@ -39,12 +74,12 @@ class NewsFeedCard extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: ScreenUtil().setSp(18),
-                      backgroundImage: avatarImage != null
-                          ? AssetImage(avatarImage!)
+                      backgroundImage: avatar != null
+                          ? (isNetworkAvatar
+                                ? NetworkImage(avatar)
+                                : AssetImage(avatar) as ImageProvider)
                           : null,
-                      child: avatarImage == null
-                          ? const Icon(Icons.person)
-                          : null,
+                      child: avatar == null ? const Icon(Icons.person) : null,
                     ),
                     SizedBox(width: ScreenUtil().setWidth(10)),
                     Column(
@@ -81,32 +116,25 @@ class NewsFeedCard extends StatelessWidget {
                 const Icon(Icons.more_horiz),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(5)),
-
-            // Post Content
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
-
             SizedBox(height: ScreenUtil().setHeight(5)),
-
-            hasImage
+            _hasEffectiveImage
                 ? ClipRRect(
                     borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
                     child: AspectRatio(
                       aspectRatio: 16 / 9,
                       child: postImage != null
-                          ? Image.asset(postImage!, fit: BoxFit.cover)
+                          ? _buildPostImage(postImage)
                           : const Placeholder(),
                     ),
                   )
                 : SizedBox(height: ScreenUtil().setHeight(1)),
-
             SizedBox(height: ScreenUtil().setHeight(8)),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -157,19 +185,23 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             Row(
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(12),
-                  backgroundImage:
-                      const AssetImage('assets/images/BlindSided.jpg'),
+                  backgroundImage: const AssetImage(
+                    'assets/images/BlindSided.jpg',
+                  ),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
-                    padding:
-                        EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
+                    padding: EdgeInsets.fromLTRB(
+                      ScreenUtil().setSp(10),
+                      0,
+                      0,
+                      0,
+                    ),
                     alignment: Alignment.centerLeft,
                     height: ScreenUtil().setHeight(25),
                     decoration: BoxDecoration(
@@ -187,9 +219,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: ScreenUtil().setHeight(10)),
-
             CustomText(
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),

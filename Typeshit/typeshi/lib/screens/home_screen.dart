@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'Notifications',
     'Friends',
     //'Marketplace',
-    'Profile',
+    'Kian Inovejas',
   ];
 
   final List<Widget> _pages = const [
@@ -28,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
     NotificationScreen(),
     Center(child: Text('Friends')),
     //Center(child: Text('Marketplace')),
-    Center(child: Text('Profile')),
+    ProfileScreen(),
   ];
 
   @override
@@ -47,10 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
           fontFamily: isHome ? 'Klavika' : 'Frutiger',
         ),
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _currentIndex,
@@ -60,10 +58,13 @@ class _HomeScreenState extends State<HomeScreen> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.notifications), label: 'Notifications'),
+            icon: Icon(Icons.notifications),
+            label: 'Notifications',
+          ),
           BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
           //BottomNavigationBarItem(
-              //icon: Icon(Icons.storefront), label: 'Marketplace'),
+          //icon: Icon(Icons.storefront), label: 'Marketplace'),
           //BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),

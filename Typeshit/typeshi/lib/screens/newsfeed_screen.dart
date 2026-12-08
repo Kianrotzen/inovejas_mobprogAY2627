@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 // Incase I want to add more posts. Each post can has likes, user, avatar image, and also a placeholder an image.
 // With all this freewill I will make a chatting system for the people of Gotham City
@@ -103,7 +103,7 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.content,
           date: post.date,
