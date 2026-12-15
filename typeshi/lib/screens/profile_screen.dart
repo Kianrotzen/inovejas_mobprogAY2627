@@ -11,9 +11,9 @@ import '../constants.dart';
 const String kProfileName = 'Kian Inovejas';
 const String kFollowers = '12,730';
 const String kFollowing = '926';
-const String kCoverImage = 'https://picsum.photos/id/1018/800/400';
+const String kCoverImage = 'assets/images/Catabasis_ Descent into Darkness.png';
 const String kProfileImage =
-    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg';
+    'assets/images/BlindSided.jpg';
 
 const List<String> kPhotos = [
   'https://picsum.photos/id/237/400/400',
@@ -22,6 +22,7 @@ const List<String> kPhotos = [
   'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
   'https://picsum.photos/id/1062/400/400',
   'assets/images/Zesty.jpg',
+  'assets/images/Catabasis_ Descent into Darkness.png'
 ];
 
 class ProfileScreen extends StatefulWidget {
@@ -195,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           numOfLikes: 570,
           date: 'November 29',
           imageUrl:
-              'https://scontent.fmnl17-3.fna.fbcdn.net/v/t39.30808-6/856934930_122125754450691932_3562401709010135449_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1280&ctp=s1024x1280&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGCCVnK7FjiZsMrdzSHtNAzb8UItSSW1c5vxQi1JJbVzk92mSebnjhjeXEklUDOQILmlZplL4CaI5YxFQW2qbpv&_nc_ohc=Rz2gKStvGKUQ7kNvwGbV5ca&_nc_oc=Adq0-ZT86Xv9zBffCfW0cfDfot8WbLyTtHKRX_VIQ0AAOLhubqaxsVfiArpWb5DY-Ts&_nc_zt=23&_nc_ht=scontent.fmnl17-3.fna&_nc_gid=UwT_s8usc6hlYLnKFZZLcg&_nc_ss=7b3a8&oh=00_AQUNU8_BHm3XuuIZX8NjtJXCag15eJ601vD-3dCh7DLytw&oe=6B1D85F6',
+              'https://images.unsplash.com/photo-1564622598682-8bbf9f6d09e6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
           profileImageUrl: kProfileImage,
         ),
         PostCard(
@@ -204,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           numOfLikes: 231,
           date: 'December 4',
           imageUrl:
-              'https://ads-perfumes.com/cdn/shop/articles/Niche-perfumes.jpg?v=1772534496&width=1920',
+              'https://images.unsplash.com/photo-1758225502621-9102d2856dc8?q=80&w=905&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
           profileImageUrl: kProfileImage,
         ),
         PostCard(

@@ -20,7 +20,6 @@ class _HomeScreenState extends State<HomeScreen> {
     APP_NAME,
     'Notifications',
     'Friends',
-    //'Marketplace',
     'Kian Inovejas',
   ];
 
@@ -28,7 +27,6 @@ class _HomeScreenState extends State<HomeScreen> {
     NewsFeedScreen(),
     NotificationScreen(),
     Center(child: Text('Friends')),
-    //Center(child: Text('Marketplace')),
     ProfileScreen(),
   ];
 
@@ -63,9 +61,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-          //BottomNavigationBarItem(
-          //icon: Icon(Icons.storefront), label: 'Marketplace'),
-          //BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );

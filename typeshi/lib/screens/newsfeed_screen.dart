@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/post_card.dart';
 
-// Incase I want to add more posts. Each post can has likes, user, avatar image, and also a placeholder an image.
-// With all this freewill I will make a chatting system for the people of Gotham City
 class _Post {
   final String userName;
   final String content;
@@ -26,7 +24,7 @@ class _Post {
 const List<_Post> _posts = [
   _Post(
     userName: 'Zesty Joker',
-    content: 'Kamusta',
+    content: ' Why so serious?',
     date: 'October 11',
     likes: 100,
     avatarImage: 'assets/images/Zesty.jpg',
@@ -45,7 +43,7 @@ const List<_Post> _posts = [
     content: 'Finally finished my mobile programming lab!',
     date: 'December 3',
     likes: 45,
-    hasImage: true, // placeholder
+    hasImage: true,
   ),
   _Post(
     userName: 'Juan Dela Cruz',
@@ -58,7 +56,7 @@ const List<_Post> _posts = [
     content: 'Sunset at Manila Bay today.',
     date: 'December 4',
     likes: 310,
-    hasImage: true, // placeholder
+    hasImage: true,
   ),
   _Post(
     userName: 'Carlo Mendoza',
@@ -71,7 +69,7 @@ const List<_Post> _posts = [
     content: 'Study group tonight at the library, join us!',
     date: 'December 6',
     likes: 64,
-    hasImage: true, // placeholder
+    hasImage: true,
   ),
   _Post(
     userName: 'Paolo Garcia',
@@ -90,7 +88,7 @@ const List<_Post> _posts = [
     content: 'Our team demo went great today!',
     date: 'December 9',
     likes: 230,
-    hasImage: true, // placeholder
+    hasImage: true,
   ),
 ];
 

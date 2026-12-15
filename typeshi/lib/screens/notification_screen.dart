@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/notification.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -114,10 +114,16 @@ class NotificationScreen extends StatelessWidget {
       separatorBuilder: (context, index) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final item = _notifications[index];
-        return NotificationItem(
+        final isZestyJoker = item['name'] == 'Zesty Joker';
+        return CustomInformation(
           name: item['name']!,
-          post: item['post']!,
-          description: item['description']!,
+          post: 'Status update',
+          description: item['post']!,
+          date: item['description']!,
+          numOfLikes: 2000,
+          profileImageUrl: isZestyJoker
+              ? 'assets/images/Zesty.jpg'
+              : '',
         );
       },
     );

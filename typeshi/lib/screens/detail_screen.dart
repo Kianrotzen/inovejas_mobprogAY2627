@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
-import '../widgets/custom_font.dart';
+import '../widgets/custom_text.dart';
 import '../widgets/custom_info.dart';
 
 class DetailScreen extends StatefulWidget {
@@ -41,7 +41,7 @@ class _DetailScreenState extends State<DetailScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: CustomFont(
+        title: CustomText(
           text: widget.userName,
           fontSize: ScreenUtil().setSp(20),
           color: Colors.black,
@@ -55,7 +55,9 @@ class _DetailScreenState extends State<DetailScreen> {
             children: [
               (widget.imageUrl == '')
                   ? const SizedBox.shrink()
-                  : Image.network(widget.imageUrl),
+                  : widget.imageUrl.startsWith('http')
+                      ? Image.network(widget.imageUrl)
+                      : Image.asset(widget.imageUrl),
               SizedBox(height: ScreenUtil().setHeight(20)),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -72,7 +74,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomFont(
+                          CustomText(
                             text: widget.userName,
                             fontSize: ScreenUtil().setSp(20),
                             color: Colors.black,
@@ -80,7 +82,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           ),
                           Row(
                             children: [
-                              CustomFont(
+                              CustomText(
                                 text: widget.date,
                                 fontSize: ScreenUtil().setSp(15),
                                 color: Colors.grey,
@@ -105,7 +107,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 padding: EdgeInsets.symmetric(
                     horizontal: ScreenUtil().setWidth(20)),
                 alignment: Alignment.centerLeft,
-                child: CustomFont(
+                child: CustomText(
                   text: widget.postContent,
                   fontSize: ScreenUtil().setSp(18),
                   color: Colors.black,
@@ -127,36 +129,36 @@ class _DetailScreenState extends State<DetailScreen> {
                       },
                       icon: const Icon(
                         Icons.thumb_up,
-                        color: FB_DARK_PRIMARY,
+                        color: APP_DARK_PRIMARY,
                       ),
-                      label: CustomFont(
+                      label: CustomText(
                         text: (_likes == 0) ? 'Like' : _likes.toString(),
                         fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
+                        color: APP_DARK_PRIMARY,
                       ),
                     ),
                     TextButton.icon(
                       onPressed: () {},
                       icon: const Icon(
                         Icons.comment,
-                        color: FB_DARK_PRIMARY,
+                        color: APP_DARK_PRIMARY,
                       ),
-                      label: CustomFont(
+                      label: CustomText(
                         text: 'Comment',
                         fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
+                        color: APP_DARK_PRIMARY,
                       ),
                     ),
                     TextButton.icon(
                       onPressed: () {},
                       icon: const Icon(
                         Icons.redo,
-                        color: FB_DARK_PRIMARY,
+                        color: APP_DARK_PRIMARY,
                       ),
-                      label: CustomFont(
+                      label: CustomText(
                         text: 'Share',
                         fontSize: ScreenUtil().setSp(12),
-                        color: FB_DARK_PRIMARY,
+                        color: APP_DARK_PRIMARY,
                       ),
                     ),
                   ],
